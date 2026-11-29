@@ -1,22 +1,29 @@
 ---
 import Check from '@lucide/astro/icons/check';
 import Plus from '@lucide/astro/icons/plus';
-import { languages, policyPaths, type Lang } from '../i18n/index.ts';
+import { fill, languages, policyPaths, type Lang } from '../i18n/index.ts';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
 	lang: Lang;
 }
 const { lang } = Astro.props;
-const { messages: t } = languages[lang];
+const { messages: t, tag } = languages[lang];
 
-// The official server's prices. Keep them the same as the products under Plans in /admin.
+// The official server's limits and prices. Keep them the same as Plans in its /admin.
 const prices = [
 	[t.pricesExternal, [[t.price91Days, 'US$5'], [t.price365Days, 'US$18']]],
 	[t.pricesPlay, [[t.price1Month, 'US$1.80'], [t.price3Months, 'US$5'], [t.price1Year, 'US$18']]],
 ] as const;
-const free = [t.freeExpenses, t.freeSettle, t.freeStats, t.freeLive];
-const paid = [t.paidGroups, t.paidReceipts, t.paidShare, t.paidReminders];
+const limits = (groups: number, people: number, recurring: number, receipts: number) =>
+	[
+		[t.limitGroups, groups],
+		[t.limitPeople, people],
+		[t.limitRecurring, recurring],
+		[t.limitReceipts, receipts],
+	].map(([message, count]) => fill(message as string, { count: count.toLocaleString(tag) }));
+const free = [t.freeExpenses, t.freeSettle, t.freeStats, t.freeLive, ...limits(10, 10, 2, 20)];
+const paid = [...limits(50, 100, 10, 2000), t.paidReminders, t.paidViewOnly, fill(t.paidShare, { count: 10 })];
 ---
 
 <section class="section" id="pricing">
