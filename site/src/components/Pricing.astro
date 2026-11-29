@@ -1,7 +1,16 @@
 ---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BellRing from '@lucide/astro/icons/bell-ring';
+import CalendarSync from '@lucide/astro/icons/calendar-sync';
 import Check from '@lucide/astro/icons/check';
-import Plus from '@lucide/astro/icons/plus';
+import Eye from '@lucide/astro/icons/eye';
+import Layers from '@lucide/astro/icons/layers';
+import Minus from '@lucide/astro/icons/minus';
+import ReceiptText from '@lucide/astro/icons/receipt-text';
+import Share2 from '@lucide/astro/icons/share-2';
+import Users from '@lucide/astro/icons/users';
 import { fill, languages, policyPaths, type Lang } from '../i18n/index.ts';
+import { appUrl } from '../links.ts';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
@@ -9,60 +18,100 @@ interface Props {
 }
 const { lang } = Astro.props;
 const { messages: t, tag } = languages[lang];
+const count = (n: number) => n.toLocaleString(tag);
 
 // The official server's limits and prices. Keep them the same as Plans in its /admin.
-const prices = [
-	[t.pricesExternal, [[t.price91Days, 'US$5'], [t.price365Days, 'US$18']]],
-	[t.pricesPlay, [[t.price1Month, 'US$1.80'], [t.price3Months, 'US$5'], [t.price1Year, 'US$18']]],
+const shareGroups = 10;
+// Each row is the free and the paid value: a number, or whether the plan has it at all.
+const rows = [
+	[Layers, t.rowGroups, 10, 50],
+	[Users, t.rowPeople, 10, 100],
+	[CalendarSync, t.rowRecurring, 2, 10],
+	[ReceiptText, t.rowReceipts, 20, 2000],
+	[BellRing, t.rowReminders, false, true],
+	[Eye, t.rowViewOnly, false, true],
+	[Share2, t.rowShare, false, fill(t.shareCount, { count: count(shareGroups) })],
 ] as const;
-const limits = (groups: number, people: number, recurring: number, receipts: number) =>
-	[
-		[t.limitGroups, groups],
-		[t.limitPeople, people],
-		[t.limitRecurring, recurring],
-		[t.limitReceipts, receipts],
-	].map(([message, count]) => fill(message as string, { count: count.toLocaleString(tag) }));
-const free = [t.freeExpenses, t.freeSettle, t.freeStats, t.freeLive, ...limits(10, 10, 2, 20)];
-const paid = [...limits(50, 100, 10, 2000), t.paidReminders, t.paidViewOnly, fill(t.paidShare, { count: 10 })];
+// PayPal and Ko-fi sell 91 and 365 days at the same prices as Play's 3 months and 1 year.
+// The longest is the best value, so it comes last and is marked.
+const prices = [
+	[t.price1Month, 'US$1.80'],
+	[t.price3Months, 'US$5'],
+	[t.price1Year, 'US$18'],
+] as const;
+const free = [t.freeExpenses, t.freeSettle, t.freeStats, t.freeLive];
+const paid = [t.paidEverything, t.rowReminders, t.rowViewOnly, fill(t.paidShare, { count: count(shareGroups) })];
 ---
 
 <section class="section" id="pricing">
 	<SectionHead eyebrow={t.pricingLabel} title={t.pricingTitle} body={t.pricingBody} />
+
 	<div class="plans">
-		<div class="panel plan">
-			<h3>{t.freeTitle}</h3>
+		<article class="panel plan">
+			<h3 class="plan-name">{t.freeTitle}</h3>
 			<p class="plan-price"><span class="num">US$0</span></p>
 			<p class="plan-note">{t.freeNote}</p>
+			<a class="btn btn-soft plan-cta" href={appUrl}>{t.freeCta}</a>
 			<ul class="plan-list">
-				{free.map((item) => <li><Check size={20} />{item}</li>)}
+				{free.map((item) => <li><Check size={18} />{item}</li>)}
 			</ul>
-		</div>
-		<div class="panel panel-warm plan">
-			<h3>{t.paidTitle}</h3>
-			<p class="plan-note">{t.paidBody}</p>
+		</article>
+		<article class="panel plan plan-paid">
+			<h3 class="plan-name">{t.paidTitle}</h3>
+			<ul class="plan-prices">
+				{prices.map(([length, price], i) => (
+					<li class:list={{ best: i === prices.length - 1 }}>
+						<span class="plan-length">{length}</span>
+						{i === prices.length - 1 && <span class="plan-best">{t.bestValue}</span>}
+						<span class="plan-amount num">{price}</span>
+					</li>
+				))}
+			</ul>
+			<a class="btn btn-primary plan-cta" href={`${appUrl}/settings/plan`}>{t.paidCta}<ArrowRight size={19} /></a>
 			<ul class="plan-list">
-				{paid.map((item) => <li><Plus size={20} />{item}</li>)}
+				{paid.map((item) => <li><Check size={18} />{item}</li>)}
 			</ul>
-			<div class="prices">
+		</article>
+	</div>
+	<p class="plan-fine">
+		{t.pricesNote} <a href={policyPaths.terms[lang]}>{t.pricesTerms}</a>
+	</p>
+
+	<div class="compare">
+		<h3 class="compare-title">{t.compareTitle}</h3>
+		<table>
+			<thead>
+				<tr>
+					<th scope="col"><span class="sr-only">{t.compareFeature}</span></th>
+					<th scope="col">{t.freeTitle}</th>
+					<th scope="col" class="paid">{t.paidTitle}</th>
+				</tr>
+			</thead>
+			<tbody>
 				{
-					prices.map(([method, rows]) => (
-						<div>
-							<h4>{method}</h4>
-							<dl>
-								{rows.map(([length, price]) => (
-									<div>
-										<dt>{length}</dt>
-										<dd class="num">{price}</dd>
-									</div>
-								))}
-							</dl>
-						</div>
+					rows.map(([Icon, label, ...values]) => (
+						<tr>
+							<th scope="row">
+								<Icon size={20} />
+								{label}
+							</th>
+							{values.map((value, i) => (
+								<td class:list={['num', { paid: i === 1 }]}>
+									{value === true ? (
+										<Check size={20} aria-label={t.included} />
+									) : value === false ? (
+										<Minus class="none" size={20} aria-label={t.notIncluded} />
+									) : typeof value === 'number' ? (
+										count(value)
+									) : (
+										value
+									)}
+								</td>
+							))}
+						</tr>
 					))
 				}
-			</div>
-			<p class="plan-fine">
-				{t.pricesNote} <a href={policyPaths.terms[lang]}>{t.pricesTerms}</a>
-			</p>
-		</div>
+			</tbody>
+		</table>
 	</div>
 </section>

@@ -1183,91 +1183,220 @@ p {
 	display: grid;
 	gap: 1.25rem;
 }
-.plan h3 {
-	font-size: 1.6rem;
+.plan {
+	display: flex;
+	flex-direction: column;
+}
+.plan-paid {
+	background: var(--warm);
+	color: var(--on-warm);
+	box-shadow: inset 0 0 0 2px var(--banana);
+}
+.plan-name {
+	font-size: 1.25rem;
 	font-weight: 800;
-	letter-spacing: -0.02em;
-	line-height: 1.3;
+	letter-spacing: -0.01em;
 }
 .plan-price {
-	margin-top: 0.6rem;
-	font-size: clamp(2.4rem, 6vw, 3rem);
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	margin-top: 0.9rem;
+	font-size: clamp(3rem, 7vw, 3.75rem);
 	font-weight: 800;
-	letter-spacing: -0.03em;
-	line-height: 1.1;
+	letter-spacing: -0.045em;
+	line-height: 1;
 }
 .plan-note {
-	margin-top: 0.5rem;
+	margin-top: 0.75rem;
 	color: var(--muted);
 }
-.panel-warm .plan-note,
-.panel-warm .plan-fine {
-	color: inherit;
+.plan-cta {
+	margin-top: 1.6rem;
+	width: 100%;
 }
 .plan-list {
 	display: grid;
 	gap: 0.75rem;
-	margin-top: 1.5rem;
+	margin-top: 1.6rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+	border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	font-weight: 600;
 }
 .plan-list li {
 	display: flex;
 	align-items: flex-start;
-	gap: 0.6rem;
+	gap: 0.65rem;
 }
 .plan-list svg {
 	flex: none;
-	margin-top: 0.15rem;
+	margin-top: 0.2rem;
 	color: var(--accent);
 }
-.prices {
-	display: grid;
-	gap: 1rem;
-	margin-top: 1.9rem;
+
+.compare {
+	margin-top: 3.5rem;
 }
-.prices > div {
-	padding: 1.1rem 1.25rem;
-	border-radius: 1.25rem;
-	background: var(--veil);
-}
-.prices h4 {
-	margin-bottom: 0.6rem;
-	font-size: 0.8125rem;
+.compare-title {
+	margin-bottom: 1.25rem;
+	font-size: clamp(1.4rem, 3vw, 1.6rem);
 	font-weight: 800;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	letter-spacing: -0.02em;
 }
-.prices dl > div {
-	display: flex;
-	justify-content: space-between;
-	gap: 1rem;
-	padding-block: 0.35rem;
+.compare table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
 }
-.prices dl > div + div {
+.compare th,
+.compare td {
+	padding: 0.95rem 0.5rem;
+	text-align: center;
+	vertical-align: middle;
+}
+.compare thead th {
+	width: 24%;
+	padding-block: 1.1rem;
+	font-weight: 800;
+}
+.compare thead th:first-child {
+	width: auto;
+}
+.compare tbody th {
+	padding-inline-start: 0;
+	font-weight: 600;
+	text-align: start;
+}
+.compare tbody th svg {
+	display: none;
+}
+.compare tbody th,
+.compare tbody td {
 	border-top: 1px solid var(--line);
-	border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 }
-.prices dd {
-	font-weight: 800;
-}
-.plan-fine {
-	margin-top: 1.25rem;
-	font-size: 0.9rem;
-	opacity: 0.85;
-}
-.plan-fine a {
+.compare td {
+	font-size: 1.0625rem;
 	font-weight: 700;
 }
-@media (min-width: 36rem) {
-	.prices {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+.compare thead th,
+.compare td {
+	white-space: nowrap;
+}
+.compare td svg {
+	display: inline-block;
+	vertical-align: middle;
+	color: var(--accent);
+}
+.compare td .none {
+	color: var(--muted);
+	opacity: 0.6;
+}
+.compare .paid {
+	background: var(--warm);
+	color: var(--on-warm);
+	font-weight: 800;
+}
+.compare thead .paid {
+	border-radius: 1.25rem 1.25rem 0 0;
+}
+.compare tbody tr:last-child .paid {
+	border-radius: 0 0 1.25rem 1.25rem;
+}
+.compare tbody .paid {
+	border-top-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* Rows when the card is narrow; three tiles side by side when it has room. */
+.plan-prices {
+	display: grid;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+.plan-prices li {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	border-radius: 1rem;
+}
+.plan-prices .best {
+	border: 2px solid var(--banana);
+	background: color-mix(in srgb, var(--banana) 16%, transparent);
+}
+.plan-length {
+	font-weight: 700;
+	opacity: 0.8;
+}
+.plan-best {
+	padding: 0.1rem 0.55rem;
+	border-radius: 999px;
+	background: var(--banana);
+	color: var(--on-banana);
+	font-size: 0.75rem;
+	font-weight: 800;
+	white-space: nowrap;
+}
+.plan-amount {
+	margin-inline-start: auto;
+	font-size: 1.35rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+.plan-fine {
+	max-width: 48rem;
+	margin-top: 1.25rem;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+.plan-fine a {
+	color: var(--text);
+	font-weight: 700;
+}
+@media (min-width: 30rem) {
+	.compare tbody th svg {
+		display: inline-block;
+		margin-inline-end: 0.7rem;
+		vertical-align: -0.3rem;
+		color: var(--accent);
 	}
 }
-@media (min-width: 56rem) {
+.plan-paid {
+	container-type: inline-size;
+}
+@container (min-width: 24rem) {
+	.plan-prices {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.6rem;
+		margin-top: 1.1rem;
+	}
+	.plan-prices li {
+		position: relative;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.2rem;
+		padding: 1rem 0.9rem 0.85rem;
+	}
+	.plan-best {
+		position: absolute;
+		top: 0;
+		left: 0.75rem;
+		translate: 0 -50%;
+	}
+	.plan-amount {
+		margin-inline-start: 0;
+		font-size: clamp(1.35rem, 7cqi, 1.9rem);
+	}
+}
+@media (min-width: 48rem) {
 	.plans {
-		align-items: start;
-		grid-template-columns: 5fr 7fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.5rem;
+	}
+	.compare thead th {
+		width: 11rem;
 	}
 }
 
