@@ -30,6 +30,7 @@ const themes = [
 			<BrandMark /><span translate="no">balnana</span>
 		</a>
 		<nav class="nav">
+			<a href={`/${lang}#pricing`}>{t.navPricing}</a>
 			<a href={docs}>{t.navDocs}</a>
 		</nav>
 		<a class="btn btn-primary btn-small header-cta" href={appUrl}>{t.openAppShort}</a>
@@ -83,6 +84,7 @@ const themes = [
 			<summary class="icon-btn" aria-label={t.menu} title={t.menu}><Menu size={22} /></summary>
 			<div class="menu-panel">
 				<a class="menu-item" href={appUrl}>{t.openAppShort}</a>
+				<a class="menu-item" href={`/${lang}#pricing`}>{t.navPricing}</a>
 				<a class="menu-item" href={docs}>{t.navDocs}<BookOpen class="trail" size={18} /></a>
 				<a class="menu-item" href={sourceUrl} target="_blank" rel="noopener">GitHub<CodeXml class="trail" size={18} /></a>
 			</div>

@@ -1,0 +1,61 @@
+---
+import Check from '@lucide/astro/icons/check';
+import Plus from '@lucide/astro/icons/plus';
+import { languages, policyPaths, type Lang } from '../i18n/index.ts';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const { messages: t } = languages[lang];
+
+// The official server's prices. Keep them the same as the products under Plans in /admin.
+const prices = [
+	[t.pricesExternal, [[t.price91Days, 'US$5'], [t.price365Days, 'US$18']]],
+	[t.pricesPlay, [[t.price1Month, 'US$1.80'], [t.price3Months, 'US$5'], [t.price1Year, 'US$18']]],
+] as const;
+const free = [t.freeExpenses, t.freeSettle, t.freeStats, t.freeLive];
+const paid = [t.paidGroups, t.paidReceipts, t.paidShare, t.paidReminders];
+---
+
+<section class="section" id="pricing">
+	<SectionHead eyebrow={t.pricingLabel} title={t.pricingTitle} body={t.pricingBody} />
+	<div class="plans">
+		<div class="panel plan">
+			<h3>{t.freeTitle}</h3>
+			<p class="plan-price"><span class="num">US$0</span></p>
+			<p class="plan-note">{t.freeNote}</p>
+			<ul class="plan-list">
+				{free.map((item) => <li><Check size={20} />{item}</li>)}
+			</ul>
+		</div>
+		<div class="panel panel-warm plan">
+			<h3>{t.paidTitle}</h3>
+			<p class="plan-note">{t.paidBody}</p>
+			<ul class="plan-list">
+				{paid.map((item) => <li><Plus size={20} />{item}</li>)}
+			</ul>
+			<div class="prices">
+				{
+					prices.map(([method, rows]) => (
+						<div>
+							<h4>{method}</h4>
+							<dl>
+								{rows.map(([length, price]) => (
+									<div>
+										<dt>{length}</dt>
+										<dd class="num">{price}</dd>
+									</div>
+								))}
+							</dl>
+						</div>
+					))
+				}
+			</div>
+			<p class="plan-fine">
+				{t.pricesNote} <a href={policyPaths.terms[lang]}>{t.pricesTerms}</a>
+			</p>
+		</div>
+	</div>
+</section>
