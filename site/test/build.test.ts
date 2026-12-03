@@ -53,8 +53,9 @@ test('a build with SITE_URL has canonical addresses, alternates and a sitemap', 
 	assert.match(page, /<meta property="og:image:alt" content="Balnana — 先付再說，回頭一次算清。">/);
 	assert.doesNotMatch(page, /noindex/);
 	const root = read('index.html');
-	assert.match(root, /<link rel="canonical" href="https:\/\/website\.example\/">/);
-	assert.match(root, /hreflang="x-default" href="https:\/\/website\.example\/"/);
+	// / and /en are the same page, so the root points search engines at /en, where the sitemap and hreflang are.
+	assert.match(root, /<link rel="canonical" href="https:\/\/website\.example\/en">/);
+	assert.match(root, /hreflang="x-default" href="https:\/\/website\.example\/en"/);
 	// The 404 page answers for every unknown address, so it has no address of its own.
 	assert.match(read('404.html'), /noindex/);
 	assert.doesNotMatch(read('404.html'), /rel="canonical"/);
