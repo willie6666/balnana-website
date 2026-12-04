@@ -25,6 +25,7 @@ import Footer from './Footer.astro';
 import Header from './Header.astro';
 import Lines from './Lines.astro';
 import Pricing from './Pricing.astro';
+import PromoVideo from './PromoVideo.astro';
 import Screenshots from './Screenshots.astro';
 import SectionHead from './SectionHead.astro';
 
@@ -86,6 +87,11 @@ const faq = [
 			<ul class="trust">
 				{trust.map(([Icon, label]) => <li><span class="badge"><Icon size={19} /></span>{label}</li>)}
 			</ul>
+
+			<section class="section" id="video">
+				<SectionHead eyebrow={t.videoLabel} title={t.videoTitle} />
+				<PromoVideo lang={lang} />
+			</section>
 
 			<section class="section" id="demo">
 				<SectionHead eyebrow={t.demoLabel} title={t.demoTitle} body={t.demoBody} />

@@ -24,6 +24,16 @@ test('a build without SITE_URL is a preview that search engines skip', () => {
 	assert.deepEqual(pages.sort(), ['404.html', 'en.html', 'index.html', 'privacy.html', 'terms.html', 'zh-Hant.html', 'zh-Hant/privacy.html', 'zh-Hant/terms.html', 'zh.html', 'zh/privacy.html', 'zh/terms.html']);
 	assert.match(read('zh.html'), /<html lang="zh-Hans" dir="ltr">/);
 	assert.match(read('zh.html'), /先付再说/);
+	// The promo video is served from the site in the page's language; nothing is embedded from YouTube.
+	assert.match(read('en.html'), /<source src="\/video\/balnana-en\.mp4"/);
+	assert.match(read('zh-Hant.html'), /<source src="\/video\/balnana-zh-Hant\.mp4"/);
+	assert.match(read('zh.html'), /<source src="\/video\/balnana-zh-Hant\.mp4"/);
+	for (const file of ['balnana-en.mp4', 'balnana-en.jpg', 'balnana-zh-Hant.mp4', 'balnana-zh-Hant.jpg']) {
+		assert.ok(existsSync(join(out, 'video', file)), file);
+	}
+	for (const page of pages) {
+		assert.doesNotMatch(read(page), /<iframe|youtube\.com\/embed|youtube-nocookie/, page);
+	}
 	for (const page of pages) {
 		assert.match(read(page), /<meta name="robots" content="noindex, nofollow">/, page);
 		assert.doesNotMatch(read(page), /rel="canonical"|rel="alternate"/, page);

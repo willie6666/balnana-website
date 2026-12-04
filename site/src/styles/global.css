@@ -1100,6 +1100,69 @@ p {
 	font-size: 0.8125rem;
 	text-align: center;
 }
+
+/* ---------- Promo video ---------- */
+
+.promo {
+	position: relative;
+	max-width: 60rem;
+	margin-inline: auto;
+	padding: 0.45rem;
+	border-radius: 1.75rem;
+	background: var(--panel-high);
+	box-shadow: var(--shadow);
+}
+.promo video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border-radius: 1.35rem;
+	/* The video's own background, so the frame doesn't flash while it loads. */
+	background: #fbf7f0;
+}
+.promo-play {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 5.5rem;
+	height: 5.5rem;
+	margin: auto;
+	border: 0;
+	border-radius: 50%;
+	background: var(--banana);
+	color: var(--on-banana);
+	box-shadow: 0 14px 34px rgba(60, 45, 0, 0.3);
+	cursor: pointer;
+}
+.promo-play[hidden] {
+	display: none;
+}
+.promo-play:hover {
+	background: var(--banana-hover);
+}
+.promo-play:focus-visible {
+	outline: 3px solid var(--text);
+	outline-offset: 4px;
+}
+/* The triangle's visual centre sits right of its box. */
+.promo-play svg {
+	margin-left: 0.3rem;
+}
+.promo-link {
+	margin-top: 1rem;
+	text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.promo-play {
+		transition: scale 0.2s ease;
+	}
+	.promo-play:hover {
+		scale: 1.06;
+	}
+}
 @media (min-width: 48rem) {
 	.shots {
 		justify-content: center;
