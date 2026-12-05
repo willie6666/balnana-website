@@ -34,7 +34,7 @@ cd docs-site && npm install && npm run dev   # docs, http://localhost:4321/docs/
 
 The page works without JavaScript except for the demo, the theme choice, and the language redirect at the root. Chinese text uses the device's own fonts, so only the Latin brand font is downloaded. The stylesheet and scripts are built for browsers from 2020 on, which includes the ones in Android emulator images.
 
-The website demo does not connect to a ledger server and does not create real groups. The product is still marked as in development, and no store download links are invented. The Chinese copy has not yet been proofread by native speakers.
+The website demo does not connect to a ledger server and does not create real groups. The hero and closing panel link to the app on Google Play. The Chinese copy has not yet been proofread by native speakers.
 
 ## Privacy policy
 

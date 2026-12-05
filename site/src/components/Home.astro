@@ -17,7 +17,7 @@ import Split from '@lucide/astro/icons/split';
 import { memberNames } from '../demo/ledger.ts';
 import { languages, type Lang } from '../i18n/index.ts';
 import Base from '../layouts/Base.astro';
-import { appUrl, donateUrl, sourceUrl } from '../links.ts';
+import { appUrl, donateUrl, playUrl, sourceUrl } from '../links.ts';
 import BalanceCard from './BalanceCard.astro';
 import BrandMark from './BrandMark.astro';
 import Demo from './Demo.astro';
@@ -71,6 +71,7 @@ const faq = [
 					<p class="hero-body">{t.heroBody}</p>
 					<div class="actions">
 						<a class="btn btn-primary" href={appUrl}>{t.openApp}<ArrowRight size={19} /></a>
+						<a class="play-badge" href={playUrl} target="_blank" rel="noopener"><img src={`/badges/google-play-${lang}.png`} width="646" height="250" alt={t.getOnPlay} /></a>
 						<a class="btn btn-soft" href="#demo">{t.tryDemo}</a>
 					</div>
 					<p class="status">{t.development}</p>
@@ -191,6 +192,7 @@ const faq = [
 				<p>{t.endBody}</p>
 				<div class="actions">
 					<a class="btn btn-primary" href={appUrl}>{t.openApp}<ArrowRight size={19} /></a>
+					<a class="play-badge" href={playUrl} target="_blank" rel="noopener"><img src={`/badges/google-play-${lang}.png`} width="646" height="250" alt={t.getOnPlay} /></a>
 					<a class="btn btn-text" href={sourceUrl} target="_blank" rel="noopener">{t.github}<CodeXml size={18} /></a>
 				</div>
 			</section>

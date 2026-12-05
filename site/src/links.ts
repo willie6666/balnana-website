@@ -1,4 +1,5 @@
 export const appUrl = 'https://app.balnana.com';
+export const playUrl = 'https://play.google.com/store/apps/details?id=com.balnana.app';
 export const sourceUrl = 'https://github.com/willie6666/balnana';
 export const donateUrl = 'https://ko-fi.com/c/4fac5eeb95';
 
